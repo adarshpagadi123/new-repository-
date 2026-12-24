@@ -1,9 +1,9 @@
 /** @walnut_method
  * name: Generate Random First Name
- * description: Generates a random first name, stores it in the first_name runtime variable, and enters it in the linked field
+ * description: Generates a random first name and stores it in the first_name runtime variable
  * actionType: custom_generate_random_first_name
- * context: web
- * needsLocator: true
+ * context: shared
+ * needsLocator: false
  * category: Test Data
  */
 export async function generateRandomFirstName(ctx) {
@@ -12,8 +12,7 @@ export async function generateRandomFirstName(ctx) {
     'Grace', 'Hannah', 'Isaac', 'Jasmine', 'Liam', 'Maya', 'Noah', 'Olivia',
     'Riya', 'Sophia', 'Thomas', 'Zoe'
   ];
-  const firstName = firstNames[Math.floor(Math.random() * firstNames.length)];
-  ctx.setVariable('first_name', firstName);
-  await ctx.fill(ctx.locator, firstName);
-  ctx.log(`Generated and entered first name: ${firstName}`);
+  const generatedName = firstNames[Math.floor(Math.random() * firstNames.length)];
+  ctx.setVariable('first_name', generatedName);
+  ctx.log(`Generated ${generatedName} and stored it in runtime variable first_name`);
 }
